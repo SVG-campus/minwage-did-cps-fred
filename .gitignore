@@ -1,0 +1,5 @@
+data/raw/*.csv
+data/raw/*.csv.gz
+data/raw/*.dta
+__pycache__/
+.env

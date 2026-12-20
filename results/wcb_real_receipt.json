@@ -1,0 +1,15 @@
+{
+  "G_states": 14,
+  "B_webb_draws": 999,
+  "twfe_beta": 0.01286,
+  "twfe_se_asymptotic": 0.01879,
+  "twfe_t_obs": 0.684,
+  "twfe_p_asymptotic": 0.4939,
+  "wcb_webb_p_value": 0.6777,
+  "cohort_aligned_cs_did": 0.03227,
+  "max_pre_trend_abs_t": 1.245,
+  "college_placebo_twfe": 0.00245,
+  "college_placebo_p": 0.84565,
+  "raw_cps_rows": 2036923,
+  "matched_workers": 195299
+}
