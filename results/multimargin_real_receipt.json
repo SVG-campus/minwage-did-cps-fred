@@ -1,0 +1,13 @@
+{
+  "extensive_margin_emp_rate": {"beta": 0.00994, "se": 0.01316, "p": 0.45},
+  "intensive_margin_weekly_hrs": {"beta": -0.0266, "se": 0.1164, "p": 0.819},
+  "intensive_margin_annual_wks": {"beta": -0.2746, "se": 0.1279, "p": 0.0317},
+  "cohort_specific_atts_log_wage": {
+    "2015": {"n_states": 3, "avg_post_att_log_wage": 0.0276},
+    "2016": {"n_states": 1, "avg_post_att_log_wage": 0.0033},
+    "2017": {"n_states": 2, "avg_post_att_log_wage": 0.0577},
+    "2020": {"n_states": 1, "avg_post_att_log_wage": 0.0394}
+  },
+  "n_hs_adults_extensive": 117365,
+  "n_hs_workers_intensive": 66418
+}
