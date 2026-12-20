@@ -1,0 +1,40 @@
+{
+  "data_sources": "REAL IPUMS CPS ASEC (2014-2025, 2.04M rows) x Vaghul-Zipperer/DOL 51-Jurisdiction Min-Wage Panel (1974-2027) x FRED CPIAUCSL",
+  "cross_source_audit_vs_14_fred_states": {"states_checked": 14, "exact_within_5c": 10, "explained_diffs": "GA ($2.10 fed floor), AR ($1.00 fed floor), NY/RI (Dec 31 / Oct 1 effective-date convention)"},
+  "raw_cps_rows": 2036923,
+  "G_states": 51,
+  "treated_states": 31,
+  "clean_control_states": 20,
+  "low_educ_workers": 264270,
+  "college_placebo_workers": 311004,
+  "hs_adults_extensive": 465514,
+  "wage_twfe_did": 0.01079,
+  "wage_twfe_se": 0.00757,
+  "wage_twfe_p_asymp": 0.1537,
+  "wage_wcb_webb_p": 0.1782,
+  "wage_cs_aligned_did": 0.03065,
+  "max_pre_trend_abs_t": 1.819,
+  "college_placebo_twfe": 0.01749,
+  "college_placebo_se": 0.00639,
+  "college_placebo_p": 0.0062,
+  "ddd_saturated_low_minus_ba": {"beta": -0.00616, "se": 0.01055, "t": -0.584, "p": 0.5594},
+  "extensive_emp_rate": {"beta": 0.00899, "se": 0.00485, "p": 0.0641},
+  "intensive_weekly_hrs": {"beta": 0.0783, "se": 0.1003, "p": 0.4349},
+  "intensive_annual_wks": {"beta": 0.1619, "se": 0.115, "p": 0.1592},
+  "distributional_quantiles": {
+    "p10": {"beta": 0.0166, "se": 0.01097, "p": 0.1302},
+    "p25": {"beta": 0.01548, "se": 0.00577, "p": 0.0074},
+    "p50": {"beta": 0.00846, "se": 0.00629, "p": 0.1788},
+    "p90": {"beta": 0.01896, "se": 0.00805, "p": 0.0186}
+  },
+  "high_bite_young_18_25_hs": {"beta": 0.04631, "se": 0.01343, "p": 0.0006, "n_workers": 43547},
+  "cohort_atts": {
+    "2015": {"n_states": 14, "avg_post_att": 0.0351},
+    "2016": {"n_states": 4, "avg_post_att": -0.0002},
+    "2017": {"n_states": 5, "avg_post_att": 0.0643},
+    "2019": {"n_states": 1, "avg_post_att": -0.084},
+    "2020": {"n_states": 5, "avg_post_att": 0.018},
+    "2021": {"n_states": 1, "avg_post_att": -0.0469},
+    "2022": {"n_states": 1, "avg_post_att": 0.0049}
+  }
+}
