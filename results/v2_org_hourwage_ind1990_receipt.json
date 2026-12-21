@@ -1,0 +1,485 @@
+{
+  "version": "v2.0_CPS_ORG_MISH48_IND1990_HOURWAGE",
+  "data_sources": "IPUMS CPS Basic Monthly ORG (MISH 4 & 8, 2014-2025, 4,142,199 raw rows) x Vaghul-Zipperer/DOL 51-Jurisdiction Panel x FRED Monthly CPIAUCSL",
+  "raw_rows": 2447107,
+  "valid_direct_hourly_workers": 745328,
+  "G_states": 51,
+  "treated_states": 31,
+  "control_states": 20,
+  "twfe_direct_hourly": {
+    "food_641": {
+      "n_obs": 60784,
+      "G_states": 51,
+      "n_cells": 510,
+      "beta": 0.0371,
+      "se": 0.01228,
+      "t": 3.021,
+      "p_asymp": 0.0025,
+      "p_wcb_webb": 0.017
+    },
+    "retail_580_691": {
+      "n_obs": 163450,
+      "G_states": 51,
+      "n_cells": 510,
+      "beta": 0.02374,
+      "se": 0.00676,
+      "t": 3.514,
+      "p_asymp": 0.0004,
+      "p_wcb_webb": 0.006
+    },
+    "core_service_retail": {
+      "n_obs": 109787,
+      "G_states": 51,
+      "n_cells": 510,
+      "beta": 0.02679,
+      "se": 0.00805,
+      "t": 3.326,
+      "p_asymp": 0.0009,
+      "p_wcb_webb": 0.013
+    },
+    "all_hs_hourly": {
+      "n_obs": 329280,
+      "G_states": 51,
+      "n_cells": 510,
+      "beta": 0.01305,
+      "se": 0.00626,
+      "t": 2.086,
+      "p_asymp": 0.037,
+      "p_wcb_webb": 0.057
+    },
+    "young_18_25_hs_hourly": {
+      "n_obs": 67949,
+      "G_states": 51,
+      "n_cells": 510,
+      "beta": 0.02903,
+      "se": 0.00973,
+      "t": 2.983,
+      "p_asymp": 0.0029,
+      "p_wcb_webb": 0.002
+    },
+    "ba_nonfr_placebo_hourly": {
+      "n_obs": 143811,
+      "G_states": 51,
+      "n_cells": 510,
+      "beta": 0.00239,
+      "se": 0.00723,
+      "t": 0.331,
+      "p_asymp": 0.741,
+      "p_wcb_webb": 0.751
+    },
+    "ba_all_earnw_placebo": {
+      "n_obs": 461831,
+      "G_states": 51,
+      "n_cells": 510,
+      "beta": -0.00107,
+      "se": 0.00765,
+      "t": -0.14,
+      "p_asymp": 0.889,
+      "p_wcb_webb": null
+    }
+  },
+  "ddd_saturated": {
+    "food_641_minus_ba_nonfr": {
+      "n_cells": 1020,
+      "G_states": 51,
+      "beta": 0.03491,
+      "se": 0.01914,
+      "t": 1.824,
+      "p": 0.0682
+    },
+    "core_service_minus_ba_nonfr": {
+      "n_cells": 1020,
+      "G_states": 51,
+      "beta": 0.02451,
+      "se": 0.0171,
+      "t": 1.433,
+      "p": 0.1517
+    },
+    "all_hs_minus_ba_nonfr": {
+      "n_cells": 1020,
+      "G_states": 51,
+      "beta": 0.0083,
+      "se": 0.01271,
+      "t": 0.653,
+      "p": 0.5137
+    }
+  },
+  "callaway_santanna_2021_bootstrap": {
+    "food_641": {
+      "overall_post_att": 0.05577,
+      "overall_se_boot": 0.01076,
+      "overall_z": 5.181,
+      "overall_p_boot": 0.0,
+      "max_pre_abs_t": 1.847,
+      "event_study": {
+        "-1": {
+          "att": 0.0,
+          "se_boot": 0.0
+        },
+        "-4": {
+          "att": 0.00068,
+          "se_boot": 0.01851
+        },
+        "-3": {
+          "att": -0.00658,
+          "se_boot": 0.01756
+        },
+        "-2": {
+          "att": 0.02553,
+          "se_boot": 0.01382
+        },
+        "0": {
+          "att": 0.02874,
+          "se_boot": 0.01135
+        },
+        "1": {
+          "att": 0.04319,
+          "se_boot": 0.00911
+        },
+        "2": {
+          "att": 0.04761,
+          "se_boot": 0.00858
+        },
+        "3": {
+          "att": 0.06233,
+          "se_boot": 0.01286
+        },
+        "4": {
+          "att": 0.05086,
+          "se_boot": 0.01428
+        }
+      },
+      "cohort_atts": {
+        "2015": {
+          "n_states": 11,
+          "avg_post_att": 0.05505
+        },
+        "2016": {
+          "n_states": 6,
+          "avg_post_att": 0.08234
+        },
+        "2017": {
+          "n_states": 5,
+          "avg_post_att": 0.014
+        },
+        "2019": {
+          "n_states": 5,
+          "avg_post_att": 0.0231
+        },
+        "2020": {
+          "n_states": 3,
+          "avg_post_att": 0.1025
+        },
+        "2021": {
+          "n_states": 1,
+          "avg_post_att": 0.01138
+        }
+      },
+      "n_gt_cells": 49
+    },
+    "young_18_25_hs": {
+      "overall_post_att": 0.03263,
+      "overall_se_boot": 0.01016,
+      "overall_z": 3.213,
+      "overall_p_boot": 0.0013,
+      "max_pre_abs_t": 2.47,
+      "event_study": {
+        "-1": {
+          "att": 0.0,
+          "se_boot": 0.0
+        },
+        "-4": {
+          "att": -0.01404,
+          "se_boot": 0.01493
+        },
+        "-3": {
+          "att": 0.02023,
+          "se_boot": 0.00819
+        },
+        "-2": {
+          "att": -0.01126,
+          "se_boot": 0.0094
+        },
+        "0": {
+          "att": 0.01151,
+          "se_boot": 0.00678
+        },
+        "1": {
+          "att": 0.02345,
+          "se_boot": 0.00945
+        },
+        "2": {
+          "att": 0.02537,
+          "se_boot": 0.0109
+        },
+        "3": {
+          "att": 0.04176,
+          "se_boot": 0.01001
+        },
+        "4": {
+          "att": 0.05549,
+          "se_boot": 0.01264
+        }
+      },
+      "cohort_atts": {
+        "2015": {
+          "n_states": 11,
+          "avg_post_att": 0.02849
+        },
+        "2016": {
+          "n_states": 6,
+          "avg_post_att": 0.0526
+        },
+        "2017": {
+          "n_states": 5,
+          "avg_post_att": 0.01884
+        },
+        "2019": {
+          "n_states": 5,
+          "avg_post_att": 0.01031
+        },
+        "2020": {
+          "n_states": 3,
+          "avg_post_att": 0.03433
+        },
+        "2021": {
+          "n_states": 1,
+          "avg_post_att": 0.01826
+        }
+      },
+      "n_gt_cells": 49
+    },
+    "ba_nonfr_placebo": {
+      "overall_post_att": 0.0061,
+      "overall_se_boot": 0.00657,
+      "overall_z": 0.929,
+      "overall_p_boot": 0.353,
+      "max_pre_abs_t": 3.013,
+      "event_study": {
+        "-1": {
+          "att": 0.0,
+          "se_boot": 0.0
+        },
+        "-4": {
+          "att": 0.02117,
+          "se_boot": 0.01044
+        },
+        "-3": {
+          "att": -0.02577,
+          "se_boot": 0.00855
+        },
+        "-2": {
+          "att": -0.00165,
+          "se_boot": 0.00854
+        },
+        "0": {
+          "att": -0.00732,
+          "se_boot": 0.00486
+        },
+        "1": {
+          "att": 0.00666,
+          "se_boot": 0.00762
+        },
+        "2": {
+          "att": 0.00715,
+          "se_boot": 0.00869
+        },
+        "3": {
+          "att": 0.00598,
+          "se_boot": 0.00813
+        },
+        "4": {
+          "att": 0.01694,
+          "se_boot": 0.009
+        }
+      },
+      "cohort_atts": {
+        "2015": {
+          "n_states": 11,
+          "avg_post_att": 0.01337
+        },
+        "2016": {
+          "n_states": 6,
+          "avg_post_att": -0.00225
+        },
+        "2017": {
+          "n_states": 5,
+          "avg_post_att": 0.02629
+        },
+        "2019": {
+          "n_states": 5,
+          "avg_post_att": -0.01926
+        },
+        "2020": {
+          "n_states": 3,
+          "avg_post_att": 0.05127
+        },
+        "2021": {
+          "n_states": 1,
+          "avg_post_att": 0.05184
+        }
+      },
+      "n_gt_cells": 49
+    }
+  },
+  "direct_wage_quantiles_food_641": {
+    "p10": {
+      "beta": 0.03402,
+      "se": 0.04802,
+      "p": 0.4786
+    },
+    "p25": {
+      "beta": 0.07564,
+      "se": 0.01892,
+      "p": 0.0001
+    },
+    "p50": {
+      "beta": 0.02774,
+      "se": 0.01183,
+      "p": 0.0191
+    },
+    "p90": {
+      "beta": 0.00186,
+      "se": 0.02005,
+      "p": 0.9262
+    }
+  },
+  "direct_wage_quantiles_hs_hourly": {
+    "p10": {
+      "beta": 0.05175,
+      "se": 0.01433,
+      "p": 0.0003
+    },
+    "p25": {
+      "beta": 0.02478,
+      "se": 0.00841,
+      "p": 0.0032
+    },
+    "p50": {
+      "beta": 0.0089,
+      "se": 0.00745,
+      "p": 0.2324
+    },
+    "p90": {
+      "beta": -0.00664,
+      "se": 0.00672,
+      "p": 0.323
+    }
+  },
+  "extensive_emp_rate_hs": {
+    "n_obs": 921394,
+    "G_states": 51,
+    "n_cells": 612,
+    "beta": 0.00143,
+    "se": 0.0037,
+    "t": 0.387,
+    "p_asymp": 0.699,
+    "p_wcb_webb": null
+  },
+  "intensive_hours_food_641": {
+    "n_obs": 54955,
+    "G_states": 51,
+    "n_cells": 510,
+    "beta": -0.17832,
+    "se": 0.2744,
+    "t": -0.65,
+    "p_asymp": 0.5158,
+    "p_wcb_webb": null
+  },
+  "bite_near_mw_share_food_641": {
+    "n_obs": 60784,
+    "G_states": 51,
+    "n_cells": 510,
+    "beta": 0.05998,
+    "se": 0.01732,
+    "t": 3.463,
+    "p_asymp": 0.0005,
+    "p_wcb_webb": null
+  },
+  "bite_near_mw_share_young_hs": {
+    "n_obs": 67949,
+    "G_states": 51,
+    "n_cells": 510,
+    "beta": 0.04614,
+    "se": 0.02241,
+    "t": 2.059,
+    "p_asymp": 0.0395,
+    "p_wcb_webb": null
+  },
+  "event_study_twfe_food_641": {
+    "-4": {
+      "beta": 0.01709,
+      "se": 0.02109
+    },
+    "-3": {
+      "beta": -0.00424,
+      "se": 0.02432
+    },
+    "-2": {
+      "beta": 0.00813,
+      "se": 0.01842
+    },
+    "0": {
+      "beta": 0.02803,
+      "se": 0.01773
+    },
+    "1": {
+      "beta": 0.04192,
+      "se": 0.01318
+    },
+    "2": {
+      "beta": 0.04474,
+      "se": 0.01602
+    },
+    "3": {
+      "beta": 0.0605,
+      "se": 0.01739
+    },
+    "4": {
+      "beta": 0.07652,
+      "se": 0.02063
+    },
+    "-1": {
+      "beta": 0.0,
+      "se": 0.0
+    }
+  },
+  "event_study_twfe_ba_placebo": {
+    "-4": {
+      "beta": 0.01363,
+      "se": 0.01809
+    },
+    "-3": {
+      "beta": 0.00902,
+      "se": 0.01225
+    },
+    "-2": {
+      "beta": -0.0041,
+      "se": 0.01182
+    },
+    "0": {
+      "beta": -0.00569,
+      "se": 0.00664
+    },
+    "1": {
+      "beta": 0.00534,
+      "se": 0.01124
+    },
+    "2": {
+      "beta": 0.0079,
+      "se": 0.01217
+    },
+    "3": {
+      "beta": 0.01731,
+      "se": 0.01081
+    },
+    "4": {
+      "beta": 0.01566,
+      "se": 0.0114
+    },
+    "-1": {
+      "beta": 0.0,
+      "se": 0.0
+    }
+  }
+}

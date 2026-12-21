@@ -1,0 +1,36 @@
+{
+  "window": "Balanced 2014-2022 (excluding partial 2023 Q1 prior to April 2023 HOURWAGE2 switch)",
+  "food_641": {
+    "n": 59614,
+    "cells": 459,
+    "beta": 0.03588,
+    "se": 0.01204,
+    "p": 0.0029
+  },
+  "retail_580_691": {
+    "n": 160245,
+    "cells": 459,
+    "beta": 0.0232,
+    "se": 0.00649,
+    "p": 0.0004
+  },
+  "young_18_25_hs": {
+    "n": 66384,
+    "cells": 459,
+    "beta": 0.02821,
+    "se": 0.00992,
+    "p": 0.0044
+  },
+  "ba_nonfr_placebo": {
+    "n": 140535,
+    "cells": 459,
+    "beta": 0.00254,
+    "se": 0.00744,
+    "p": 0.7331
+  },
+  "2023_valid_hourwage_months": {
+    "1": 5880,
+    "2": 5538,
+    "3": 5566
+  }
+}
