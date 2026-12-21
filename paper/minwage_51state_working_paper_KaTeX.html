@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Minimum Wage Hikes, Direct Hourly Measurement & Modern DiD (v2.1+X10)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: letter; margin: 0.58in 0.60in 0.62in 0.60in; }
+* { box-sizing: border-box; }
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 9.35pt;
+  line-height: 1.44;
+  color: #161b22;
+  margin: 0;
+  padding: 0;
+}
+h1 { font-size: 16.5pt; line-height: 1.22; color: #0f2c4c; margin: 0 0 6pt 0; text-align: center; }
+h2 { font-size: 11.4pt; color: #0f2c4c; border-bottom: 1.2px solid #0f2c4c; padding-bottom: 2.5pt; margin: 13pt 0 6pt 0; break-after: avoid; }
+h3 { font-size: 9.9pt; color: #1d4e78; margin: 9pt 0 3.5pt 0; break-after: avoid; }
+p { margin: 0 0 6.2pt 0; text-align: justify; }
+ul, ol { margin: 2pt 0 6.5pt 16pt; padding: 0; }
+li { margin-bottom: 2.5pt; }
+.meta { text-align: center; font-size: 8.5pt; color: #444; margin-bottom: 10pt; font-family: 'Segoe UI', Arial, sans-serif; }
+.badge { display: inline-block; background: #eef4fa; color: #0f2c4c; border: 0.8px solid #b5c9de; border-radius: 3px; padding: 1.5pt 6pt; font-size: 7.4pt; font-family: 'Segoe UI', Arial, sans-serif; font-weight: 600; margin: 0 2pt; }
+.abstract { background: #f6f8fa; border-left: 3px solid #0f2c4c; padding: 7.5pt 10pt; margin: 8pt 0 11pt 0; font-size: 8.8pt; break-inside: avoid; }
+.eq-box { background: #fbfcfd; border: 0.7px solid #d0d7de; border-radius: 3px; padding: 5pt 8pt; margin: 6pt 0 8pt 0; break-inside: avoid; text-align: center; }
+.eq-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.4pt; color: #57606a; text-align: right; margin-top: -3pt; }
+table.data { width: 100%; border-collapse: collapse; margin: 7pt 0 9pt 0; font-size: 8.0pt; font-family: 'Segoe UI', Arial, sans-serif; break-inside: avoid; }
+table.data th { background: #0f2c4c; color: #fff; padding: 4pt 5.5pt; text-align: left; font-weight: 600; border: 0.5px solid #0f2c4c; }
+table.data th.num, table.data td.num { text-align: right; }
+table.data td { padding: 3.3pt 5.5pt; border-bottom: 0.5px solid #d0d7de; vertical-align: top; }
+table.data tr:nth-child(even) td { background: #f7f9fc; }
+table.grid2 { width: 100%; border-collapse: separate; border-spacing: 6pt 0; margin: 6pt -6pt; break-inside: avoid; }
+table.grid2 td { width: 50%; vertical-align: top; background: #f8fafc; border: 0.7px solid #d0d7de; border-radius: 3px; padding: 6pt 8pt; font-size: 8.3pt; }
+.fig { margin: 8pt 0 10pt 0; text-align: center; break-inside: avoid; }
+.fig img { width: 100%; height: auto; border: 0.6px solid #d0d7de; border-radius: 2px; }
+.cap { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.7pt; color: #444; text-align: left; margin-top: 3pt; line-height: 1.32; }
+.callout { background: #fff8eb; border-left: 3px solid #c97a00; padding: 6pt 9pt; margin: 7pt 0; font-size: 8.5pt; break-inside: avoid; }
+.greenbox { background: #eef7f1; border-left: 3px solid #1e7a46; padding: 6pt 9pt; margin: 7pt 0; font-size: 8.5pt; break-inside: avoid; }
+.code-blk { font-family: 'Consolas', 'Courier New', monospace; font-size: 7.3pt; background: #f4f6f8; border: 0.6px solid #d0d7de; border-radius: 3px; padding: 5pt 7pt; white-space: pre-wrap; line-height: 1.32; break-inside: avoid; margin: 5pt 0 7pt 0; }
+.pb { page-break-before: always; }
+.katex-display { margin: 0.35em 0 !important; }
+.katex { font-size: 0.96em !important; }
+.refs p { font-size: 8.0pt; line-height: 1.35; padding-left: 14pt; text-indent: -14pt; margin-bottom: 3.5pt; text-align: left; }
+</style>
+</head>
+<body>
+
+<style>
+  @page { margin: 0.40in 0.46in 0.44in 0.46in; }
+  body { font-size: 8.05pt; line-height: 1.28; }
+  h1 { font-size: 14.0pt; margin-bottom: 3pt; }
+  h2 { font-size: 9.8pt; margin: 6pt 0 2.8pt 0; }
+  .eq-box { padding: 2.2pt 6pt; margin: 2.5pt 0 3.2pt 0; }
+  .eq-label { margin-top: -5pt; }
+  .fig img { max-height: 1.90in; width: auto; max-width: 100%; }
+  table.data { font-size: 7.15pt; margin: 3pt 0 4.5pt 0; }
+  table.data td, table.data th { padding: 2.2pt 4.5pt; }
+  .refs p { font-size: 6.95pt; line-height: 1.20; margin-bottom: 1.6pt; }
+</style>
+<h1>Minimum Wage Hikes, Direct Hourly Measurement, and Modern DiD</h1>
+<div class="meta">
+  <b>Evidence from 6.18 Million IPUMS CPS Records (ASEC + ORG) Across 51 U.S. Jurisdictions (v2.1 + X10 Kaitz)</b><br/>
+  SVG-campus &nbsp;|&nbsp; Princeton IRS / Public Finance Working Paper &nbsp;|&nbsp; AEA Replication Checklist Included<br/>
+  <span class="badge">v2.1 + X10 Complete</span>
+  <span class="badge">C2/C3 Real Quasi-Experimental</span>
+  <span class="badge">G = 51 Jurisdictions</span>
+  <span class="badge">github.com/SVG-campus/minwage-did-cps-fred</span>
+</div>
+
+<div class="abstract">
+  <b>Abstract.</b> Combining <b>2,036,923</b> IPUMS CPS ASEC rows (v1.0, earnings years 2013&ndash;2024) with <b>4,142,199</b> CPS Basic Monthly Outgoing Rotation Group (ORG, MISH 4 &amp; 8, 2014&ndash;2025; <b>745,328</b> valid direct <code>HOURWAGE</code> records), we show how measurement quality transforms minimum-wage causal inference across all 51 U.S. jurisdictions (31 treated, 20 clean controls). In v1.0 ASEC annual-recall wages, booming-state confounding drives a spurious BA+ placebo (+0.0175, <i>p</i> = 0.0062). Switching to direct ORG <code>HOURWAGE</code> &times; <code>IND1990</code> eliminates that confounding: the BA+ non-food/retail placebo falls to <b>+0.0024</b> (Webb WCB <i>p</i> = <b>0.7510</b>) and Q90 hits <b>+0.0019</b> (<i>p</i> = 0.9262). In Food Service (<code>IND1990 = 641</code>, <i>n</i> = 60,784), every modern estimator agrees: TWFE <b>+0.0371</b> (WCB <i>p</i> = 0.0170), Callaway&ndash;Sant&rsquo;Anna (2021) <b>+0.0558</b> (<i>p</i><sub>boot</sub> &lt; 0.0001, max pre |<i>t</i>| = 1.847), Sun&ndash;Abraham (2021) IW <b>+0.0452</b> (<i>p</i><sub>boot</sub> &lt; 0.0001), Synthetic DiD (2017 cohort) <b>+0.0626</b> (<i>p</i><sub>plac</sub> = 0.0397), and Rambachan&ndash;Roth (2023) breakdown <b><i>M&#772;</i> = 1.50</b> at <i>k</i> = +2. Continuous Kaitz DiD (X10, fixed 2014 denominator) yields Food elasticity <b>+0.1866</b> (<i>t</i> = 4.87), Retail <b>+0.1236</b> (<i>t</i> = 6.64), and BA+ placebo <b>+0.0302</b> (<i>p</i> = 0.2177).
+</div>
+
+<h2>1. Data Architecture &amp; RA Audit Catch (April 2023 Census Break)</h2>
+<p>We merge two complementary IPUMS CPS extracts (raw microdata never redistributed) with the 51-jurisdiction Vaghul&ndash;Zipperer / U.S. DOL minimum-wage panel and FRED CPI-U deflators. Cross-source validation against 14 cached FRED state series matches within $0.05/hr in 10/14 states (four explained by FLSA floor precedence in GA/AR and year-end effective dates in NY/RI). <b>Critical RA catch:</b> inside <code>cps_00002.csv.gz</code>, unrounded direct <code>HOURWAGE</code> stops cleanly after <b>March 2023</b> (Jan = 5,880; Feb = 5,538; Mar = 5,566; Apr&ndash;Dec 2023 and 2024&ndash;2025 = 0) following the Census switch to rounded <code>HOURWAGE2</code>. Balanced 2014&ndash;2022 estimates (459 state-year cells) replicate every headline effect: Food 641 = <b>+0.0359</b> (<i>p</i> = 0.0029), Retail = <b>+0.0232</b> (<i>p</i> = 0.0004), Young 18&ndash;25 = <b>+0.0282</b> (<i>p</i> = 0.0044), BA+ placebo = <b>+0.0025</b> (<i>p</i> = 0.7331).</p>
+
+<div class="fig">
+  <img src="file:///C:/Users/svillalobosgonzalez1/.gemini/antigravity/scratch/princeton_flagship_repos/minwage-did-cps-fred/figures/fig1_policy_variation.png" alt="Policy Variation"/>
+  <div class="cap"><b>Figure 1.</b> Real federal minimum wage erosion (1968&ndash;2026, 2024 CPI-U USD) and 51-jurisdiction statutory dispersion (2013&ndash;2024), creating 31 staggered treated states vs. 20 clean controls.</div>
+</div>
+
+<h2>2. Econometric Framework (TWFE, CS-21, SA-21, SynthDiD, Kaitz &amp; Honesty)</h2>
+<div class="eq-box">$$\bar{y}_{st}^{g} = \alpha_s + \lambda_t + \beta_{\mathrm{TWFE}}^{g}\, D_{st} + \varepsilon_{st}^{g}, \qquad D_{st} = \mathbf{1}\!\left[t \ge g_s\right]$$<div class="eq-label">(1)</div></div>
+<div class="eq-box">$$\mathrm{ATT}(g,t) = \mathbb{E}\!\left[Y_t - Y_{g-1} \mid G_s = g\right] - \mathbb{E}\!\left[Y_t - Y_{g-1} \mid C_s = 1\right]$$<div class="eq-label">(2)</div></div>
+<div class="eq-box">$$\bar{y}_{ste} = \alpha_{st} + \delta_{se} + \phi_{te} + \beta_{\mathrm{DDD}}\,\Bigl(D_{st} \times \mathbf{1}\!\left[e = \mathrm{Food\,641}\right]\Bigr) + u_{ste}$$<div class="eq-label">(3)</div></div>
+<div class="eq-box">$$\bar{y}_{st}^{g} = \alpha_s + \lambda_t + \eta^{g}\, K_{st} + \varepsilon_{st}^{g}, \qquad K_{st} = \frac{\mathrm{mw}^{\mathrm{nom}}_{st}}{w^{\mathrm{med}}_{s,2014}}$$<div class="eq-label">(4)</div></div>
+<div class="eq-box">$$\Delta^{\mathrm{RM}}(\bar{M}) = \bigl\{\delta : |\delta_{t+1} - \delta_t| \le \bar{M}\max_{s < 0}|\delta_{s+1} - \delta_s|\bigr\}$$<div class="eq-label">(5)</div></div>
+
+<div class="pb"></div>
+<h2>3. ASEC (v1.0) vs. Direct Hourly ORG (v2.0) &amp; High-Bite Distribution</h2>
+<table class="data">
+  <thead><tr><th>Specification / Margin</th><th class="num">Est. (&Delta; log w)</th><th class="num">SE</th><th class="num"><i>p</i>-value</th><th>Key Diagnostic / Sample</th></tr></thead>
+  <tbody>
+    <tr><td><i>v1.0 ASEC</i> &le;HS TWFE / BA+ Placebo</td><td class="num">+0.0108 / +0.0175*</td><td class="num">(0.0076) / (0.0064)</td><td class="num">0.154 / 0.006</td><td>Confounded BA+ placebo (2.04M rows)</td></tr>
+    <tr><td><b>v2.0 ORG Food 641 &mdash; TWFE</b></td><td class="num"><b>+0.0371</b></td><td class="num">(0.0123)</td><td class="num"><b>0.0025</b></td><td><i>n</i> = 60,784; Webb WCB <i>p</i> = <b>0.0170</b></td></tr>
+    <tr><td><b>v2.0 ORG Food 641 &mdash; CS (2021)</b></td><td class="num"><b>+0.0558</b></td><td class="num">(0.0108)</td><td class="num"><b>&lt;0.0001</b></td><td><i>B</i> = 999 boot; max pre |<i>t</i>| = <b>1.847</b></td></tr>
+    <tr><td><b>v2.0 ORG BA+ Non-Food/Retail Placebo</b></td><td class="num"><b>+0.0024</b></td><td class="num">(0.0072)</td><td class="num"><b>0.7410</b></td><td><i>n</i> = 143,811; WCB <i>p</i> = <b>0.7510</b> (null)</td></tr>
+    <tr><td>Saturated DDD (Food 641 &minus; BA+)</td><td class="num">+0.0349</td><td class="num">(0.0191)</td><td class="num">0.0682</td><td>1,020 cells (&alpha;<sub>st</sub>, &delta;<sub>se</sub>, &phi;<sub>te</sub>)</td></tr>
+    <tr><td>Food 641 Quantiles: Q10 / Q25 / Q50 / Q90</td><td class="num">+0.034 / <b>+0.0756</b> / <b>+0.0277</b> / +0.0019</td><td class="num">&mdash;</td><td class="num">.479 / .0001 / .019 / .926</td><td>Q90 dead zero; Q10 noisy tipped servers</td></tr>
+    <tr><td>Young 18&ndash;25 &le;HS &mdash; TWFE / CS (2021)</td><td class="num">+0.0290 / +0.0326</td><td class="num">(0.0097) / (0.0102)</td><td class="num">0.0029 / 0.0013</td><td><i>n</i> = 67,949; WCB <i>p</i> = 0.0020 (pre |<i>t</i>| = 2.47)</td></tr>
+    <tr><td>Retail Trade (580&ndash;691, bal. 2014&ndash;22)</td><td class="num"><b>+0.0232</b></td><td class="num">(0.0065)</td><td class="num"><b>0.0004</b></td><td><i>n</i> = 160,245 (459 cells)</td></tr>
+    <tr><td>Extensive Emp (&le;HS) / Hours (Food 641)</td><td class="num">+0.0014 / &minus;0.178 hrs</td><td class="num">(0.0037) / (0.274)</td><td class="num">0.699 / 0.516</td><td><i>n</i> = 921,394 / 54,955 (no disemp.)</td></tr>
+    <tr><td>Drop-COVID 2020 Food 641 TWFE (v2.1)</td><td class="num"><b>+0.0383</b></td><td class="num">(0.0124)</td><td class="num"><b>0.0021</b></td><td><i>n</i> = 55,803 (459 cells)</td></tr>
+  </tbody>
+</table>
+
+<table class="grid2">
+  <tr>
+    <td style="text-align:center;"><img src="file:///C:/Users/svillalobosgonzalez1/.gemini/antigravity/scratch/princeton_flagship_repos/minwage-did-cps-fred/figures/fig4_v2_org_cs2021_event_study.png" style="width:100%;height:auto;border:0.5px solid #cbd5e1;"/><br/><span style="font-size:7.0pt;color:#444;"><b>Figure 2.</b> v2.0 CS (2021) dynamic event studies with <i>B</i> = 999 Rademacher multiplier bootstrap CIs.</span></td>
+    <td style="text-align:center;"><img src="file:///C:/Users/svillalobosgonzalez1/.gemini/antigravity/scratch/princeton_flagship_repos/minwage-did-cps-fred/figures/fig5_v2_org_bunching_and_ddd.png" style="width:100%;height:auto;border:0.5px solid #cbd5e1;"/><br/><span style="font-size:7.0pt;color:#444;"><b>Figure 3.</b> Wage-bunching profile (Cengiz et al. 2019 style) and saturated Food&minus;BA+ DDD.</span></td>
+  </tr>
+</table>
+
+<h2>4. v2.1 Robustness: Sun&ndash;Abraham, SynthDiD, Tipped Split &amp; Rambachan&ndash;Roth</h2>
+<table class="data">
+  <thead><tr><th>v2.1 Estimator / Sensitivity Check</th><th class="num">Food 641</th><th class="num">Young 18&ndash;25 &le;HS</th><th>Diagnostics / Notes</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sun &amp; Abraham (2021) IW Overall Post</b></td><td class="num"><b>+0.0452</b> (0.0095, <i>p</i>&lt;.0001)</td><td class="num"><b>+0.0291</b> (0.0089, <i>p</i>=.0011)</td><td>Interaction-weighted cohorts <i>k</i> &isin; [0, +4]</td></tr>
+    <tr><td><b>Synthetic DiD (2017 Cohort, <i>n</i> = 5 vs 20)</b></td><td class="num"><b>+0.0626</b> (0.0318, <i>p</i>=.0397)</td><td class="num"><b>+0.0561</b> (0.0153, <i>p</i>=.0066)</td><td>16.98 / 17.71 eff. donors; RMSE .0201 / .0093</td></tr>
+    <tr><td><b>Rambachan&ndash;Roth &Delta;<sup>RM</sup>(<i>M&#772;</i>) Breakdown (<i>k</i>=+2)</b></td><td class="num"><b><i>M&#772;</i> = 1.50</b></td><td class="num"><i>M&#772;</i> = 0.25</td><td>Food survives 1&times; max pre-slope; Young sensitive</td></tr>
+    <tr><td>No-Tip-Credit (7 states) Q10 SE</td><td class="num">0.0313 (SE = <b>0.0319</b>)</td><td class="num">&mdash;</td><td>Sub-min share: 20.54% (<i>n</i> = 11,781)</td></tr>
+    <tr><td>Tip-Credit (44 jurisd.) Q10 / Q25 / Mean</td><td class="num">0.0549 (SE = <b>0.0610</b>) / <b>+0.0743</b></td><td class="num">&mdash;</td><td>Sub-min share: 19.24% (<i>n</i> = 49,003); SE nearly 2&times;</td></tr>
+  </tbody>
+</table>
+
+<div class="fig">
+  <img src="file:///C:/Users/svillalobosgonzalez1/.gemini/antigravity/scratch/princeton_flagship_repos/minwage-did-cps-fred/figures/fig6_v21_tipped_and_synthdid.png" alt="v2.1 Tipped Split and SynthDiD"/>
+  <div class="cap"><b>Figure 4.</b> v2.1 heterogeneity &amp; parallel-trend honesty: (left) Food Service Q10&ndash;Q90 comparing 7 no-tip-credit states (AK, CA, MN, MT, NV, OR, WA) vs. 44 tip-credit jurisdictions; (right) Rambachan&ndash;Roth (2023) relative-magnitudes robust 95% CIs at <i>k</i> = +2 (Food 641 breakdown <i>M&#772;</i> = 1.50).</div>
+</div>
+
+<div class="pb"></div>
+<h2>5. X10: Continuous Kaitz Index &amp; Log-MW Elasticities (Balanced 2014&ndash;2022)</h2>
+<p>Binary staggered adoption ignores dose intensity across states ranging from $7.25 to $16.50+. Using a <b>fixed 2014 state median hourly wage denominator</b> avoids mechanical post-treatment endogeneity. Mean Kaitz ratio rises from <b>0.5583</b> (2014) to <b>0.7240</b> (2022; max = 1.15).</p>
+<table class="data">
+  <thead><tr><th>Continuous Dose Specification (459 cells)</th><th class="num">Food 641 (<i>n</i> = 59,614)</th><th class="num">Retail (<i>n</i> = 160,245)</th><th class="num">BA+ Placebo (<i>n</i> = 140,535)</th></tr></thead>
+  <tbody>
+    <tr><td><b>log(mw<sub>real</sub>) Elasticity</b></td><td class="num"><b>+0.1866</b> (0.0383, <i>t</i> = <b>4.87</b>, <i>p</i>&lt;.0001)</td><td class="num"><b>+0.1236</b> (0.0186, <i>t</i> = <b>6.64</b>, <i>p</i>&lt;.0001)</td><td class="num">+0.0302 (0.0245, <i>t</i> = 1.23, <i>p</i> = .2177)</td></tr>
+    <tr><td><b>Kaitz Semi-Elasticity</b></td><td class="num"><b>+0.2467</b> (0.0401, <i>t</i> = <b>6.16</b>, <i>p</i>&lt;.0001)</td><td class="num"><b>+0.1605</b> (0.0212, <i>t</i> = <b>7.57</b>, <i>p</i>&lt;.0001)</td><td class="num">+0.0372 (0.0319, <i>t</i> = 1.17, <i>p</i> = .2429)</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Claim Ceiling, Limitations &amp; AEA Replication Compliance</h2>
+<div class="greenbox">
+  <b>Consistent Causal Signal (C2/C3 Quasi-Experimental):</b> Across TWFE, Webb WCB, Callaway&ndash;Sant&rsquo;Anna (2021), Sun&ndash;Abraham (2021), Synthetic DiD, Rambachan&ndash;Roth (2023), and continuous Kaitz dose-response, statutory minimum-wage hikes produce <b>significant, tightly localized wage gains in Food Service (+3.7% to +6.3%; elasticity +0.187) and Retail (+2.3%; elasticity +0.124)</b>, clean null placebos on BA+ non-food/retail workers and Q90, and no detectable aggregate disemployment (+0.0014, <i>p</i> = 0.699). <b>Limitations transparently disclosed:</b> (i) unrounded ORG <code>HOURWAGE</code> ends March 2023 (<code>HOURWAGE2</code> interval bridge left for future work); (ii) annual-max coding vs. city-level floors inflates measured sub-minimum share; (iii) Young 18&ndash;25 fails parallel-trend honesty early (<i>M&#772;</i> = 0.25) vs. Food 641 (<i>M&#772;</i> = 1.50). Full AEA Data Editor 2026 checklist lives in <code>REPLICATION_AEA_CHECKLIST.md</code> (X27).
+</div>
+
+<div class="refs">
+  <h2 style="margin-top:8pt;">References</h2>
+  <p>Arkhangelsky, Dmitry, Susan Athey, David A. Hirshberg, Guido W. Imbens, and Stefan Wager. 2021. &ldquo;Synthetic Difference-in-Differences.&rdquo; <i>American Economic Review</i> 111 (12): 4088&ndash;4118.</p>
+  <p>Callaway, Brantly, and Pedro H. C. Sant&rsquo;Anna. 2021. &ldquo;Difference-in-Differences with Multiple Time Periods.&rdquo; <i>Journal of Econometrics</i> 225 (2): 200&ndash;230.</p>
+  <p>Card, David, and Alan B. Krueger. 1994. &ldquo;Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania.&rdquo; <i>American Economic Review</i> 84 (4): 772&ndash;793.</p>
+  <p>Cengiz, Doruk, Arindrajit Dube, Attila Lindner, and Ben Zipperer. 2019. &ldquo;The Effect of Minimum Wages on Low-Wage Jobs.&rdquo; <i>Quarterly Journal of Economics</i> 134 (3): 1405&ndash;1454.</p>
+  <p>Rambachan, Ashesh, and Jonathan Roth. 2023. &ldquo;A More Credible Approach to Parallel Trends.&rdquo; <i>Review of Economic Studies</i> 90 (5): 2555&ndash;2591.</p>
+  <p>Sun, Liyang, and Sarah Abraham. 2021. &ldquo;Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects.&rdquo; <i>Journal of Econometrics</i> 225 (2): 175&ndash;199.</p>
+  <p>Vaghul, Kavya, and Ben Zipperer. 2016. &ldquo;Historical State and Sub-State Minimum Wage Data.&rdquo; Washington Center for Equitable Growth (extended with U.S. DOL WHD updates).</p>
+  <p>Webb, Matthew D. 2014. &ldquo;Reworking Wild Bootstrap Based Inference for Clustered Errors.&rdquo; Queen&rsquo;s Economics Department Working Paper 1315.</p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true}
+    ],
+    throwOnError: true,
+    strict: false
+  });
+  window.__KATEX_DONE__ = true;
+});
+</script>
+</body>
+</html>
