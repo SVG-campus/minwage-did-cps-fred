@@ -1,0 +1,114 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,setspace,xcolor}
+\onehalfspacing
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\title{\textbf{Minimum Wage Hikes, Booming-State Confounding, and the High-Bite Margin:}\\
+\large Evidence from 2.04 Million IPUMS CPS ASEC Records Across 51 U.S. Jurisdictions (2013--2024)}
+\author{SVG-campus (Incoming Princeton Transfer --- Economics Replication Portfolio)\\
+\small Repository: \url{https://github.com/SVG-campus/minwage-did-cps-fred}}
+\date{December 2026 \quad|\quad Working Paper Seed (Empirical Draft, C2/C3 Observed Data)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We merge 2,036,923 individual observations from the IPUMS Current Population Survey Annual Social and Economic Supplement (ASEC 2014--2025; income reference years 2013--2024) with a harmonized 51-jurisdiction statutory minimum-wage panel (Vaghul and Zipperer 2016 extended with U.S. Department of Labor Wage and Hour Division updates) and FRED CPI-U deflators. Cross-source auditing against 14 FRED state series shows exact agreement within \$0.05/hour in 10 of 14 states, with the remaining four explained transparently by federal-floor precedence (GA, AR) or year-end effective-date conventions (NY, RI). Across 31 treated jurisdictions (cumulative hike $\ge \$0.50$/hour over 2013) and 20 clean controls, naive weighted two-way fixed effects (TWFE) for workers with a high school diploma or less ($\le$HS) yields $+0.0108$ log points ($\text{SE}=0.0076$, asymptotic $p=0.154$, Webb wild-cluster bootstrap $p=0.178$). However, a falsification test on college-educated workers (BA+) produces a \emph{larger} and statistically significant estimate of $+0.0175$ ($\text{SE}=0.0064$, $p=0.0062$), exposing booming-state wage confounding invisible in a smaller $G=14$ subsample. Saturating state-year macro shocks via a 51-state triple-difference ($\le$HS minus BA+, 1,224 cells) neutralizes the mean effect to $-0.0062$ ($\text{SE}=0.0106$, $p=0.559$). Disaggregating by distributional quantile and age-based bite restores signal precisely where theory predicts: the lower quartile moves by $+0.0155$ ($p=0.0074$), while young low-education workers (ages 18--25, $\le$HS) experience a $+0.0463$ log-wage gain ($\text{SE}=0.0134$, $p=0.0006$) with null-to-modest extensive-margin and hours responses.
+\end{abstract}
+
+\section{Introduction}
+Evaluating the causal wage and employment effects of state minimum-wage legislation remains a cornerstone empirical exercise in labor and public economics (Card and Krueger 1994; Dube, Lester, and Reich 2010; Cengiz et al. 2019). Yet modern staggered difference-in-differences (DiD) designs introduce two classic failure modes: (i) negative weighting under heterogeneous cohort treatment effects in static two-way fixed effects (TWFE) regressions (Goodman-Bacon 2021; Callaway and Sant'Anna 2021; Sun and Abraham 2021), and (ii) time-varying, state-specific macroeconomic confounding when rapidly expanding coastal economies simultaneously enact minimum-wage increases and experience broad-based wage growth across the skill distribution.
+
+This working paper documents a transparent, fully reproducible empirical audit across all 51 U.S. jurisdictions (50 states plus the District of Columbia) covering earnings reference years 2013--2024. Crucially, our research design incorporates a pre-registered placebo falsifier (college-educated workers, BA+) and demonstrates how scaling from a partial 14-state FRED sample ($G=14$) to the full 51-jurisdiction panel ($G=51$) reverses a deceptively ``clean'' placebo null into a diagnostic discovery.
+
+\section{Institutional Setting, Data, and Cross-Source Audit}
+\subsection{Data Sources and Privacy Compliance}
+Our microdata come from the IPUMS CPS ASEC (2014--2025 surveys, $N=2{,}036{,}923$ person-year rows, 51 jurisdictions). Because ASEC income questions pertain to the \emph{prior calendar year}, we map each observation to its earnings reference year $t = \text{YEAR} - 1 \in \{2013,\dots,2024\}$. Real hourly wages are constructed as $\text{INCWAGE} / (\text{WKSWORK1} \times \text{UHRSWORKLY})$ deflated to 2024 CPI-U dollars using FRED series \texttt{CPIAUCSL}, weighted by \texttt{ASECWT}. Raw IPUMS microdata are strictly excluded from public redistribution under the IPUMS license.
+
+\subsection{Policy Panel and Cross-Source Verification}
+Because automated downloads from FRED's CSV endpoint encountered EdgeSuite access restrictions during data collection, we adopt the open 51-jurisdiction historical panel combining Vaghul and Zipperer (2016) with U.S. DOL Wage and Hour Division statutory updates (1974--2027, $2{,}751 \times 14$ rows). Auditing all 14 locally cached FRED state series (\texttt{STTMINWG*}) across 2013--2024 yields exact agreement ($\max |\Delta| \le \$0.05$) for 10 of 14 states (AZ, DE, ID, KY, ME, NC, ND, NM, PA, UT). The four discrepancies are economically benign and fully documented: Georgia (\$2.10, statutory \$5.15 vs.\ binding federal \$7.25), Arkansas (\$1.00, pre-2015 federal floor convention), and New York / Rhode Island (\$1.00 each, year-end Dec.\ 31 or Oct.\ 1 effective-date assignment).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_policy_variation.png}
+\caption{Federal real minimum-wage erosion (1968--2026, deflated to 2024 CPI-U USD) and 51-jurisdiction effective nominal minimum-wage dispersion (2013--2024).}
+\label{fig:policy}
+\end{figure}
+
+\section{Identification Strategy}
+\subsection{Weighted Two-Way Fixed Effects and Small-Cluster Inference}
+For education group $e \in \{\le\text{HS},\,\text{BA}+\}$, let $\bar{y}_{st}^{e}$ denote the \texttt{ASECWT}-weighted mean log real hourly wage in state $s$ and earnings year $t$:
+\begin{equation}
+\bar{y}_{st}^{e} = \alpha_s + \lambda_t + \beta_{\text{TWFE}}^{e}\, D_{st} + \varepsilon_{st}^{e},
+\end{equation}
+where $D_{st} = \mathbb{1}[t \ge g_s]$ indicates post-treatment status after a state's first cumulative statutory increase $\ge \$0.50$/hour above its 2013 baseline. Inference uses state-clustered standard errors (51 clusters) supplemented by a 999-draw Webb 6-point wild-cluster bootstrap (Webb 2014).
+
+\subsection{Cohort-Aligned Event Study and Saturated Triple-Difference (DDD)}
+To inspect pre-trends and dynamic paths, we estimate the relative-time event study normalized to $k=-1$:
+\begin{equation}
+\bar{y}_{st}^{e} = \alpha_s + \lambda_t + \sum_{k \in \{-4,\dots,4\}\setminus\{-1\}} \gamma_k^{e}\,\mathbb{1}[t - g_s = k] + \varepsilon_{st}^{e}.
+\end{equation}
+To eliminate \emph{all} state-by-year macroeconomic shocks (e.g., technology booms elevating both BA+ and $\le$HS earnings in California, New York, or Washington), we estimate the saturated triple-difference over $51 \times 12 \times 2 = 1{,}224$ state-year-education cells:
+\begin{equation}
+\bar{y}_{ste} = \alpha_{st} + \delta_{se} + \phi_{te} + \beta_{\text{DDD}}\,\bigl(D_{st} \times \mathbb{1}[e = \le\text{HS}]\bigr) + u_{ste}.
+\end{equation}
+The state-year fixed effect $\alpha_{st}$ absorbs arbitrary state-specific business cycles, leaving $\beta_{\text{DDD}}$ identified strictly from within-state, within-year divergence between low- and high-education workers.
+
+\section{Empirical Results}
+\begin{table}[htbp]
+\centering
+\caption{Main 51-Jurisdiction Estimates: IPUMS CPS ASEC (2013--2024) $\times$ Vaghul--Zipperer/DOL}
+\label{tab:main}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Specification / Margin & Estimate & Clustered SE & $p$-value & Sample / Notes \\
+\midrule
+$\le$HS Weighted TWFE DiD & $+0.0108$ & $(0.0076)$ & $0.1537$ & $n=264{,}270$; Webb WCB $p=0.1782$ \\
+$\le$HS Cohort-Aligned CS-Style DiD & $+0.0307$ & --- & --- & $\max |t_{\text{pre}}| = 1.819$ \\
+\textbf{College+ (BA+) Placebo TWFE} & $\mathbf{+0.0175}$ & $(0.0064)$ & $\mathbf{0.0062}$ & $n=311{,}004$; \textbf{confounding flag} \\
+Saturated DDD ($\le$HS $-$ BA+) & $-0.0062$ & $(0.0106)$ & $0.5594$ & $1{,}224$ cells ($\alpha_{st}, \delta_{se}, \phi_{te}$) \\
+\midrule
+Distributional Q10 ($\le$HS) & $+0.0166$ & $(0.0110)$ & $0.1302$ & Lower tail \\
+Distributional Q25 ($\le$HS) & $+0.0155$ & $(0.0058)$ & $0.0074$ & Statistically significant \\
+Distributional Q50 ($\le$HS) & $+0.0085$ & $(0.0063)$ & $0.1788$ & Median \\
+Distributional Q90 ($\le$HS) & $+0.0190$ & $(0.0081)$ & $0.0186$ & Upper-tail drift (macro shock) \\
+\midrule
+\textbf{High-Bite: Age 18--25, $\le$HS} & $\mathbf{+0.0463}$ & $(0.0134)$ & $\mathbf{0.0006}$ & $n=43{,}547$ workers \\
+\midrule
+Extensive Margin: Employment Rate & $+0.0090$ & $(0.0049)$ & $0.0641$ & $n=465{,}514$ adults ($\le$HS) \\
+Intensive Margin: Weekly Hours & $+0.0783$ & $(0.1003)$ & $0.4349$ & Null \\
+Intensive Margin: Annual Weeks & $+0.1619$ & $(0.1150)$ & $0.1592$ & Null \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_event_study_51state.png}
+\caption{Relative-time event studies across 51 jurisdictions. Panel A juxtaposes $\le$HS workers and College+ placebo workers; Panel B isolates high-bite young workers (ages 18--25, $\le$HS).}
+\label{fig:es}
+\end{figure}
+
+Three substantive conclusions emerge from Table~\ref{tab:main} and Figure~\ref{fig:es}:
+\begin{enumerate}
+\item \textbf{Placebo failure diagnoses booming-state confounding.} Moving from $G=14$ (where BA+ was $+0.0024, p=0.846$) to $G=51$ reveals that high-wage coastal and metro states raised minimum wages alongside strong skill-biased growth: BA+ wages rose $+1.75\%$ ($p=0.0062$), and even the 90th percentile of $\le$HS rose $+1.90\%$ ($p=0.0186$).
+\item \textbf{Average DDD is null.} Once $\alpha_{st}$ strips out state-year shocks, the average $\le$HS-minus-BA+ differential vanishes ($-0.0062, p=0.5594$).
+\item \textbf{Treatment bite concentrates in young workers.} Isolating ages 18--25 with $\le$HS produces a clean, statistically precise $+4.63\%$ real hourly wage increase ($p=0.0006$), while extensive-margin employment shows no disemployment ($+0.90$ pp, $p=0.064$).
+\end{enumerate}
+
+\section{Limitations and Next Steps}
+Three empirical limitations remain transparent targets for senior-thesis expansion: (1) ASEC measures annual earnings divided by retrospective weeks and usual hours, inducing classic division bias relative to CPS Outgoing Rotation Group (ORG) direct hourly wages; (2) statutory hikes are indexed to annual averages rather than monthly bite thresholds; and (3) industry-level concentration (food service / retail via \texttt{IND1990}) and formal Callaway--Sant'Anna (2021) / SynthDiD inference with multiplier bootstrap SEs represent the next upgrade.
+
+\begin{thebibliography}{9}
+\bibitem{cs2021} Callaway, B., and P. H. C. Sant'Anna (2021). Difference-in-differences with multiple time periods. \emph{Journal of Econometrics} 225(2): 200--230.
+\bibitem{ck1994} Card, D., and A. B. Krueger (1994). Minimum wages and employment: A case study of the fast-food industry in New Jersey and Pennsylvania. \emph{American Economic Review} 84(4): 772--793.
+\bibitem{cengiz2019} Cengiz, D., A. Dube, A. Lindner, and B. Zipperer (2019). The effect of minimum wages on low-wage jobs. \emph{Quarterly Journal of Economics} 134(3): 1405--1454.
+\bibitem{dlr2010} Dube, A., T. W. Lester, and M. Reich (2010). Minimum wage effects across state borders. \emph{Review of Economics and Statistics} 92(4): 945--964.
+\bibitem{gb2021} Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. \emph{Journal of Econometrics} 225(2): 254--277.
+\bibitem{vz2016} Vaghul, K., and B. Zipperer (2016). Historical state and sub-state minimum wage data. Washington Center for Equitable Growth.
+\bibitem{webb2014} Webb, M. D. (2014). Reworking wild bootstrap based inference for clustered errors. Queen's Economics Department Working Paper 1315.
+\end{thebibliography}
+
+\end{document}

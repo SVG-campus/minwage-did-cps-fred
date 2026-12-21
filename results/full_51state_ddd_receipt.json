@@ -1,0 +1,10 @@
+{
+  "method": "Saturated Triple-Difference (DDD): Treated x Post x (<=HS vs BA+)",
+  "G_states": 51,
+  "n_cells": 1224,
+  "ddd_beta": -0.00616,
+  "ddd_se_clustered": 0.01055,
+  "ddd_t": -0.584,
+  "ddd_p": 0.5594,
+  "interpretation": "Absorbs ALL state-year macro shocks (e.g., tech booms raising BA+ wages in CA/NY/WA)! Reveals true within-state differential wage lift on <=HS vs BA+."
+}
