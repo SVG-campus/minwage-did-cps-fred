@@ -1,0 +1,57 @@
+{
+  "method": "Continuous TWFE Elasticity (balanced 2014-2022 CPS ORG direct HOURWAGE, 459 state-year cells)",
+  "kaitz_definition": "mw_nom(s,t) / median_2014_hourly_wage(s)  [fixed 2014 denominator -> avoids endogeneity!]",
+  "food_641_log_mw_elasticity": {
+    "n": 59614,
+    "cells": 459,
+    "beta": 0.18662,
+    "se": 0.03829,
+    "t": 4.87,
+    "p": 0.0
+  },
+  "retail_log_mw_elasticity": {
+    "n": 160245,
+    "cells": 459,
+    "beta": 0.12356,
+    "se": 0.01861,
+    "t": 6.64,
+    "p": 0.0
+  },
+  "ba_placebo_log_mw_elasticity": {
+    "n": 140535,
+    "cells": 459,
+    "beta": 0.03019,
+    "se": 0.02449,
+    "t": 1.23,
+    "p": 0.2177
+  },
+  "food_641_kaitz_semi_elasticity": {
+    "n": 59614,
+    "cells": 459,
+    "beta": 0.24668,
+    "se": 0.04007,
+    "t": 6.16,
+    "p": 0.0
+  },
+  "retail_kaitz_semi_elasticity": {
+    "n": 160245,
+    "cells": 459,
+    "beta": 0.16049,
+    "se": 0.02119,
+    "t": 7.57,
+    "p": 0.0
+  },
+  "ba_placebo_kaitz_semi_elasticity": {
+    "n": 140535,
+    "cells": 459,
+    "beta": 0.0372,
+    "se": 0.03185,
+    "t": 1.17,
+    "p": 0.2429
+  },
+  "kaitz_summary_2014_vs_2022": {
+    "mean_2014": 0.5583,
+    "mean_2022": 0.724,
+    "max_2022": 1.15
+  }
+}
