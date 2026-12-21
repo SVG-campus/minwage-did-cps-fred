@@ -1,0 +1,286 @@
+{
+  "u05_tipped_split": {
+    "submin_share_no_tip_credit_7states": 0.2054,
+    "submin_share_tip_credit_44jurisd": 0.1924,
+    "no_tip_credit_q": {
+      "p10": {
+        "beta": 0.0313,
+        "se": 0.03194,
+        "p": 0.3271
+      },
+      "p25": {
+        "beta": 0.03252,
+        "se": 0.01873,
+        "p": 0.0826
+      },
+      "p50": {
+        "beta": -0.00639,
+        "se": 0.03608,
+        "p": 0.8595
+      },
+      "p90": {
+        "beta": -0.00478,
+        "se": 0.0406,
+        "p": 0.9064
+      }
+    },
+    "tip_credit_q": {
+      "p10": {
+        "beta": 0.05489,
+        "se": 0.06102,
+        "p": 0.3684
+      },
+      "p25": {
+        "beta": 0.07425,
+        "se": 0.02178,
+        "p": 0.0007
+      },
+      "p50": {
+        "beta": 0.02757,
+        "se": 0.01329,
+        "p": 0.038
+      },
+      "p90": {
+        "beta": -0.01434,
+        "se": 0.02093,
+        "p": 0.4932
+      }
+    },
+    "tip_credit_twfe_mean": {
+      "n": 49003,
+      "G": 44,
+      "cells": 440,
+      "beta": 0.03243,
+      "se": 0.01244,
+      "p": 0.0091
+    },
+    "no_tip_credit_n_obs": 11781,
+    "tip_credit_n_obs": 49003
+  },
+  "u08_sun_abraham_2021_food_641": {
+    "overall_post_iw": 0.04517,
+    "se_boot": 0.00954,
+    "p_boot": 0.0,
+    "event_study": {
+      "-4": {
+        "beta": 0.02089,
+        "se": 0.01631,
+        "n_cohorts": 3
+      },
+      "-3": {
+        "beta": -0.00707,
+        "se": 0.01999,
+        "n_cohorts": 4
+      },
+      "-2": {
+        "beta": 0.00855,
+        "se": 0.01534,
+        "n_cohorts": 5
+      },
+      "0": {
+        "beta": 0.02874,
+        "se": 0.01158,
+        "n_cohorts": 6
+      },
+      "1": {
+        "beta": 0.04319,
+        "se": 0.00919,
+        "n_cohorts": 6
+      },
+      "2": {
+        "beta": 0.04648,
+        "se": 0.00855,
+        "n_cohorts": 5
+      },
+      "3": {
+        "beta": 0.06154,
+        "se": 0.01415,
+        "n_cohorts": 4
+      },
+      "4": {
+        "beta": 0.04995,
+        "se": 0.01461,
+        "n_cohorts": 3
+      },
+      "-1": {
+        "beta": 0.0,
+        "se": 0.0,
+        "n_cohorts": 0
+      }
+    }
+  },
+  "u08_sun_abraham_2021_young_18_25": {
+    "overall_post_iw": 0.02911,
+    "se_boot": 0.00888,
+    "p_boot": 0.0011,
+    "event_study": {
+      "-4": {
+        "beta": -0.00621,
+        "se": 0.00896,
+        "n_cohorts": 3
+      },
+      "-3": {
+        "beta": -0.00156,
+        "se": 0.006,
+        "n_cohorts": 4
+      },
+      "-2": {
+        "beta": -0.01668,
+        "se": 0.00645,
+        "n_cohorts": 5
+      },
+      "0": {
+        "beta": 0.01151,
+        "se": 0.00693,
+        "n_cohorts": 6
+      },
+      "1": {
+        "beta": 0.02345,
+        "se": 0.00957,
+        "n_cohorts": 6
+      },
+      "2": {
+        "beta": 0.02448,
+        "se": 0.01093,
+        "n_cohorts": 5
+      },
+      "3": {
+        "beta": 0.04128,
+        "se": 0.01032,
+        "n_cohorts": 4
+      },
+      "4": {
+        "beta": 0.0586,
+        "se": 0.0136,
+        "n_cohorts": 3
+      },
+      "-1": {
+        "beta": 0.0,
+        "se": 0.0,
+        "n_cohorts": 0
+      }
+    }
+  },
+  "u08_synthdid_food_641": {
+    "cohort": "2017 adopters (n=5 states, pre=2014-2016, post=2018-2022) vs 20 never-treated",
+    "tau_sdid": 0.06263,
+    "se_placebo": 0.03183,
+    "p_placebo": 0.0397,
+    "pre_fit_rmse": 0.02008,
+    "n_eff_donors": 16.98
+  },
+  "u08_synthdid_young_18_25": {
+    "cohort": "2017 adopters (n=5 states, pre=2014-2016, post=2018-2022) vs 20 never-treated",
+    "tau_sdid": 0.05609,
+    "se_placebo": 0.01533,
+    "p_placebo": 0.0066,
+    "pre_fit_rmse": 0.00933,
+    "n_eff_donors": 17.71
+  },
+  "u08_rambachan_roth_food_k2": {
+    "target_event_time": "k=+2",
+    "max_abs_pre_slope": 0.02796,
+    "breakdown_Mbar": 1.5,
+    "grid": [
+      {
+        "Mbar": 0.0,
+        "ci95_lo": 0.0297,
+        "ci95_hi": 0.0632,
+        "excludes_zero": true
+      },
+      {
+        "Mbar": 0.25,
+        "ci95_lo": 0.0227,
+        "ci95_hi": 0.0702,
+        "excludes_zero": true
+      },
+      {
+        "Mbar": 0.5,
+        "ci95_lo": 0.0157,
+        "ci95_hi": 0.0772,
+        "excludes_zero": true
+      },
+      {
+        "Mbar": 0.75,
+        "ci95_lo": 0.0088,
+        "ci95_hi": 0.0842,
+        "excludes_zero": true
+      },
+      {
+        "Mbar": 1.0,
+        "ci95_lo": 0.0018,
+        "ci95_hi": 0.0912,
+        "excludes_zero": true
+      },
+      {
+        "Mbar": 1.5,
+        "ci95_lo": -0.0122,
+        "ci95_hi": 0.1052,
+        "excludes_zero": false
+      },
+      {
+        "Mbar": 2.0,
+        "ci95_lo": -0.0262,
+        "ci95_hi": 0.1192,
+        "excludes_zero": false
+      }
+    ]
+  },
+  "u08_rambachan_roth_young_k2": {
+    "target_event_time": "k=+2",
+    "max_abs_pre_slope": 0.01668,
+    "breakdown_Mbar": 0.25,
+    "grid": [
+      {
+        "Mbar": 0.0,
+        "ci95_lo": 0.0031,
+        "ci95_hi": 0.0459,
+        "excludes_zero": true
+      },
+      {
+        "Mbar": 0.25,
+        "ci95_lo": -0.0011,
+        "ci95_hi": 0.0501,
+        "excludes_zero": false
+      },
+      {
+        "Mbar": 0.5,
+        "ci95_lo": -0.0053,
+        "ci95_hi": 0.0542,
+        "excludes_zero": false
+      },
+      {
+        "Mbar": 0.75,
+        "ci95_lo": -0.0095,
+        "ci95_hi": 0.0584,
+        "excludes_zero": false
+      },
+      {
+        "Mbar": 1.0,
+        "ci95_lo": -0.0136,
+        "ci95_hi": 0.0626,
+        "excludes_zero": false
+      },
+      {
+        "Mbar": 1.5,
+        "ci95_lo": -0.022,
+        "ci95_hi": 0.0709,
+        "excludes_zero": false
+      },
+      {
+        "Mbar": 2.0,
+        "ci95_lo": -0.0303,
+        "ci95_hi": 0.0793,
+        "excludes_zero": false
+      }
+    ]
+  },
+  "u07_food_drop_covid_2020": {
+    "n": 55803,
+    "G": 51,
+    "cells": 459,
+    "beta": 0.03825,
+    "se": 0.01243,
+    "p": 0.0021
+  }
+}
